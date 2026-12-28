@@ -149,6 +149,37 @@ TEST(CliEndToEndTest, IndexStatusSearchAndExitCodesOnRealPdf) {
     EXPECT_NE(search_res.stdout_str.find("score:"), std::string::npos);
     EXPECT_NE(search_res.stdout_str.find("Page:"), std::string::npos);
     EXPECT_NE(search_res.stdout_str.find("Excerpt:"), std::string::npos);
+
+    // 6. Eval -> exit code 0, prints comparison table for all 4 models
+    const auto qrels_path = tmp.path() / "qrels.tsv";
+    {
+        std::ofstream qfs(qrels_path);
+        qfs << "Q\tq1\tpersonalized pagerank teleportation\n"
+            << "R\tq1\tpagerank_paper.pdf\t2\n"
+            << "Q\tq2\tlinear algebra matrices\n"
+            << "R\tq2\tnotes.pdf\t2\n";
+    }
+    const auto eval_res = run_cli(
+        {ALETHIA_BIN_PATH, "eval", qrels_path.string(), "-k", "2", "-d", index_dir.string()});
+    EXPECT_EQ(eval_res.exit_code, 0) << eval_res.stderr_str;
+    EXPECT_NE(eval_res.stdout_str.find("TF-IDF (lambda=1)"), std::string::npos);
+    EXPECT_NE(eval_res.stdout_str.find("BM25"), std::string::npos);
+    EXPECT_NE(eval_res.stdout_str.find("Global PageRank"), std::string::npos);
+    EXPECT_NE(eval_res.stdout_str.find("Alethia Personalized"), std::string::npos);
+    EXPECT_NE(eval_res.stdout_str.find("P@2"), std::string::npos);
+    EXPECT_NE(eval_res.stdout_str.find("MAP"), std::string::npos);
+    EXPECT_NE(eval_res.stdout_str.find("nDCG@2"), std::string::npos);
+
+    // 7. Eval JSON output & missing qrels error code 1
+    const auto eval_json = run_cli(
+        {ALETHIA_BIN_PATH, "eval", qrels_path.string(), "-k", "2", "-d", index_dir.string(), "--json"});
+    EXPECT_EQ(eval_json.exit_code, 0) << eval_json.stderr_str;
+    EXPECT_NE(eval_json.stdout_str.find("\"models\""), std::string::npos);
+
+    const auto eval_missing = run_cli(
+        {ALETHIA_BIN_PATH, "eval", (tmp.path() / "missing.tsv").string(), "-d", index_dir.string()});
+    EXPECT_EQ(eval_missing.exit_code, 1);
+    EXPECT_FALSE(eval_missing.stderr_str.empty());
 }
 
 } // namespace

@@ -1,0 +1,7 @@
+# Alethia evaluation qrels format (tab-separated)
+# Q<tab><query_id><tab><query_text>
+# R<tab><query_id><tab><doc_filename_or_title><tab><relevance_grade>
+Q	q1	personalized pagerank teleportation
+R	q1	pagerank_paper.pdf	2
+Q	q2	linear algebra matrices
+R	q2	notes.pdf	2

@@ -20,6 +20,7 @@ int main(int argc, char** argv) {
     alethia::cli::register_index_command(app, ctx, exit_code);
     alethia::cli::register_search_command(app, ctx, exit_code);
     alethia::cli::register_status_command(app, ctx, exit_code);
+    alethia::cli::register_eval_command(app, ctx, exit_code);
 
     try {
         app.parse(argc, argv);

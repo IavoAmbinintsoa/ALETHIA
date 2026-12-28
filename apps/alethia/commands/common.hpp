@@ -46,5 +46,6 @@ inline std::string json_escape(std::string_view input) {
 void register_index_command(CLI::App& app, GlobalContext& ctx, int& exit_code);
 void register_search_command(CLI::App& app, GlobalContext& ctx, int& exit_code);
 void register_status_command(CLI::App& app, GlobalContext& ctx, int& exit_code);
+void register_eval_command(CLI::App& app, GlobalContext& ctx, int& exit_code);
 
 } // namespace alethia::cli

@@ -247,6 +247,11 @@ TEST(TextAnalyzerTest, SharedFrenchEnglishNormalizationAndStemming) {
     // Stop words ("les", "et", "l") must be removed
     EXPECT_EQ(std::find(doc_tokens.begin(), doc_tokens.end(), "les"), doc_tokens.end());
     EXPECT_EQ(std::find(doc_tokens.begin(), doc_tokens.end(), "et"), doc_tokens.end());
+
+    // NFD decomposed accents from PDFs (e.g., e + U+0301) must match NFC/ASCII queries.
+    const auto nfd_tokens = analyzer.analyze("expe\xCC\x81rience probabilite\xCC\x81");
+    const auto ascii_tokens = analyzer.analyze("experience probabilite");
+    EXPECT_EQ(nfd_tokens, ascii_tokens);
 }
 
 TEST(MetricsAndBm25Test, PrecisionMapNdcgAndBm25) {

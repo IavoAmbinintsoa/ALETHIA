@@ -1,4 +1,5 @@
 add_library(alethia_services STATIC
+    src/eval_service.cpp
     src/index_service.cpp
     src/search_service.cpp
 )

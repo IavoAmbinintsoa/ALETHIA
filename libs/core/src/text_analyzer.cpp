@@ -117,6 +117,10 @@ std::uint32_t lowercase_latin_cp(std::uint32_t cp) noexcept {
     return cp;
 }
 
+bool is_combining_diacritic(std::uint32_t cp) noexcept {
+    return (cp >= 0x0300 && cp <= 0x036F);
+}
+
 bool is_word_codepoint(std::uint32_t cp) noexcept {
     if ((cp >= 'a' && cp <= 'z') || (cp >= '0' && cp <= '9')) {
         return true;
@@ -262,6 +266,9 @@ std::vector<std::string> TextAnalyzer::analyze(std::string_view text) const {
     std::size_t idx = 0;
     while (idx < text.size()) {
         const std::uint32_t cp = lowercase_latin_cp(next_utf8_codepoint(text, idx));
+        if (is_combining_diacritic(cp)) {
+            continue;
+        }
         if (is_word_codepoint(cp)) {
             append_utf8(current, cp);
         } else {
@@ -281,6 +288,9 @@ std::string TextAnalyzer::normalize_for_matching(std::string_view text, bool fol
     std::size_t idx = 0;
     while (idx < text.size()) {
         const std::uint32_t cp = lowercase_latin_cp(next_utf8_codepoint(text, idx));
+        if (is_combining_diacritic(cp)) {
+            continue;
+        }
         if (is_word_codepoint(cp)) {
             append_utf8(result, cp);
             last_was_space = false;
