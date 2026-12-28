@@ -1,0 +1,17 @@
+{
+  "name": "alethia",
+  "version-string": "0.1.0",
+  "dependencies": [
+    "cli11",
+    "sqlite3",
+    {
+      "name": "poppler",
+      "default-features": false,
+      "features": [
+        "zlib"
+      ]
+    },
+    "libstemmer",
+    "gtest"
+  ]
+}

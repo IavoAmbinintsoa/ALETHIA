@@ -1,60 +1,36 @@
-# --- Python ---
-__pycache__/
-*.py[cod]
-*$py.class
+# Build artifacts
+/build/
+/out/
+/cmake-build-*/
+/vcpkg_installed/
+/.vcpkg/
+*.o
+*.obj
+*.a
+*.lib
 *.so
-.Python
-build/
-develop-eggs/
-dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
-*.egg-info/
-.installed.cfg
-*.egg
+*.dylib
+*.dll
+*.exe
 
-# --- Environnements Virtuels ---
-# Il ne faut JAMAIS envoyer votre environnement virtuel sur GitHub
-venv/
-.venv/
-env/
-ENV/
-bin/
-lib/
-include/
+# Alethia local index data
+.alethia/
+*.sqlite
+*.db
 
-PDF
+# PDF corpus files
+*.pdf
+!docs/adr/pagerank_search_engine-2.pdf
 
-# --- Variables d'environnement (Sécurité) ---
-# Pour stocker vos clés API ou mots de passe localement
+# Environment & secrets
 .env
-.flaskenv
 
-# --- IDE (Editeurs de code) ---
+# IDEs & Editors
 .vscode/
 .idea/
 *.swp
 *.swo
 
-# --- Tests & Couverture ---
-htmlcov/
-.tox/
-.nox/
-.coverage
-.cache
-nosetests.xml
-coverage.xml
-*.cover
-.hypothesis/
-.pytest_cache/
-
-# --- OS ---
+# OS files
 .DS_Store
 Thumbs.db
