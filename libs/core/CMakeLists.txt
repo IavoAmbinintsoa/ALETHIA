@@ -2,6 +2,12 @@ find_path(STEMMER_INCLUDE_DIR libstemmer.h REQUIRED)
 find_library(STEMMER_LIBRARY NAMES stemmer libstemmer REQUIRED)
 
 add_library(alethia_core STATIC
+    src/document_graph.cpp
+    src/inverted_index.cpp
+    src/metrics.cpp
+    src/pagerank.cpp
+    src/ranker.cpp
+    src/text_analyzer.cpp
     src/version.cpp
 )
 

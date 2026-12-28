@@ -2,6 +2,7 @@ find_package(GTest CONFIG REQUIRED)
 include(GoogleTest)
 
 add_executable(alethia_unit_tests
+    unit/core_tests.cpp
     unit/smoke_test.cpp
 )
 
