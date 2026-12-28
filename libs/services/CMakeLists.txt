@@ -1,5 +1,6 @@
 add_library(alethia_services STATIC
-    src/placeholder.cpp
+    src/index_service.cpp
+    src/search_service.cpp
 )
 
 add_library(alethia::services ALIAS alethia_services)

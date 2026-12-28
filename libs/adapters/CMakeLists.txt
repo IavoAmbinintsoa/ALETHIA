@@ -3,7 +3,10 @@ find_package(PkgConfig REQUIRED)
 pkg_check_modules(POPPLER_CPP REQUIRED IMPORTED_TARGET poppler-cpp)
 
 add_library(alethia_adapters STATIC
-    src/placeholder.cpp
+    src/file_snapshot_manager.cpp
+    src/mmap_index_store.cpp
+    src/poppler_pdf_extractor.cpp
+    src/sqlite_catalog.cpp
 )
 
 add_library(alethia::adapters ALIAS alethia_adapters)
