@@ -2,6 +2,9 @@ find_package(CLI11 CONFIG REQUIRED)
 
 add_executable(alethia
     main.cpp
+    commands/index_cmd.cpp
+    commands/search_cmd.cpp
+    commands/status_cmd.cpp
 )
 
 target_link_libraries(alethia
